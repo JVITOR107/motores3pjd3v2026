@@ -1,6 +1,10 @@
 using TMPro;
 using UnityEngine;
 
+/// <summary>
+/// Controla o texto de moedas da cena GUI.
+/// Escuta o canal OnCoinCollected do PlayerObserverManager e atualiza o valor exibido.
+/// </summary>
 public class CoinUI : MonoBehaviour
 {
     [SerializeField]
@@ -16,13 +20,16 @@ public class CoinUI : MonoBehaviour
         PlayerObserverManager.OnCoinCollected -= UpdateCoins;
     }
 
-    void Start()
+    private void Start()
     {
-        coinText.text = "Moedas: 0";
+        UpdateCoins(0);
     }
 
-    void UpdateCoins(int amount)
+    private void UpdateCoins(int amount)
     {
-        coinText.text = "Moedas: " + amount;
+        if (coinText != null)
+        {
+            coinText.text = "Moedas: " + amount;
+        }
     }
 }

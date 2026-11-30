@@ -1838,6 +1838,7 @@ GameObject:
   - component: {fileID: 3849205041736059348}
   - component: {fileID: 7888870423227802977}
   - component: {fileID: 1113369256212864554}
+  - component: {fileID: 7300000000000000001}
   m_Layer: 8
   m_Name: Robot
   m_TagString: Player
@@ -2989,3 +2990,15 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 51c206fca38fb1942be8799cf6689314, type: 3}
   m_PrefabInstance: {fileID: 4142708828198682822}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7300000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5633379113638269974}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55c5fb05a631bf0468acd13f1ae76cca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

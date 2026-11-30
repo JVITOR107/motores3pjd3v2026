@@ -22,6 +22,9 @@ public class GameManager : MonoBehaviour
 
     public GameState CurrentState => currentState;
 
+    private const string GameplaySceneName = "GetStarted_Scene";
+    private const string GuiSceneName = "GUI";
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -54,6 +57,25 @@ public class GameManager : MonoBehaviour
         Debug.Log("[GameManager] Entrou na cena: " + scene.name);
 
         ChangeStateBySceneName(scene.name);
+
+        // A cena de Gameplay carrega a cena GUI junto, em modo aditivo.
+        // (Ao sair do Gameplay com LoadScene, a GUI é descarregada automaticamente.)
+        if (mode == LoadSceneMode.Single && scene.name == GameplaySceneName)
+        {
+            LoadGuiScene();
+        }
+    }
+
+    private void LoadGuiScene()
+    {
+        if (SceneManager.GetSceneByName(GuiSceneName).isLoaded)
+        {
+            return;
+        }
+
+        Debug.Log("[GameManager] Carregando cena aditiva: " + GuiSceneName);
+
+        SceneManager.LoadSceneAsync(GuiSceneName, LoadSceneMode.Additive);
     }
 
     private void ChangeStateBySceneName(string sceneName)
