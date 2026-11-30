@@ -12,6 +12,7 @@ public class Pickup : MonoBehaviour
 
     private Vector3 startPosition;
     private float timer;
+    private bool collected;
 
     void Start()
     {
@@ -33,8 +34,17 @@ public class Pickup : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         // Check if the colliding object has the "Player" tag
-        if (other.CompareTag("Player"))
+        if (!collected && other.CompareTag("Player"))
         {
+            collected = true;
+
+            // Tell the player who collected it (local multiplayer score)
+            PlayerController player = other.GetComponentInParent<PlayerController>();
+            if (player != null)
+            {
+                player.CollectStar();
+            }
+
             // Instantiate the particle effect
             if (particleEffectPrefab != null)
             {

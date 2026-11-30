@@ -77,6 +77,16 @@ namespace StarterAssets
 
         public Vector2  LookSensitivity = new Vector2(7.5f, 5.0f);
 
+        [Header("Multiplayer")]
+        [Tooltip("Multiplicador aplicado às velocidades (aumenta a cada moeda coletada)")]
+        public float SpeedMultiplier = 1.0f;
+
+        [Tooltip("Alinha automaticamente a câmera com a frente do personagem enquanto ele anda para frente")]
+        public bool AutoAlignCamera = true;
+
+        [Tooltip("Velocidade (graus por segundo) do alinhamento automático da câmera")]
+        public float AutoAlignSpeed = 120.0f;
+
         // cinemachine
         private float _cinemachineTargetYaw;
         private float _cinemachineTargetPitch;
@@ -135,10 +145,14 @@ public bool IsRespawning { get; set; } = false;
 
         private void Awake()
         {
-            // get a reference to our main camera
+            // get a reference to our camera: with local multiplayer each player has its own camera,
+            // so we look for the one that belongs to this player before falling back to the tag
             if (_mainCamera == null)
             {
-                _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
+                Camera playerCamera = transform.root.GetComponentInChildren<Camera>(true);
+                _mainCamera = playerCamera != null
+                    ? playerCamera.gameObject
+                    : GameObject.FindGameObjectWithTag("MainCamera");
             }
         }
 
@@ -228,6 +242,12 @@ public bool IsRespawning { get; set; } = false;
         _cinemachineTargetYaw += _input.look.x * deltaTimeMultiplier * LookSensitivity.x;
         _cinemachineTargetPitch += _input.look.y * deltaTimeMultiplier * LookSensitivity.y;
     }
+    else if (AutoAlignCamera && !LockCameraPosition && _input.move.y > 0.1f)
+    {
+        // no manual look: while walking forward the camera turns to stay behind the character
+        _cinemachineTargetYaw = Mathf.MoveTowardsAngle(
+            _cinemachineTargetYaw, transform.eulerAngles.y, AutoAlignSpeed * Time.deltaTime);
+    }
 
     _cinemachineTargetYaw = ClampAngle(_cinemachineTargetYaw, float.MinValue, float.MaxValue);
     _cinemachineTargetPitch = ClampAngle(_cinemachineTargetPitch, BottomClamp, TopClamp);
@@ -242,7 +262,7 @@ public bool IsRespawning { get; set; } = false;
         private void Move()
         {
             // set target speed based on move speed, sprint speed and if sprint is pressed
-            float targetSpeed = _input.sprint ? SprintSpeed : MoveSpeed;
+            float targetSpeed = (_input.sprint ? SprintSpeed : MoveSpeed) * SpeedMultiplier;
 
             // a simplistic acceleration and deceleration designed to be easy to remove, replace, or iterate upon
 
