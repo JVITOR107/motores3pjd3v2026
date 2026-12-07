@@ -20,17 +20,5 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GUI.unity
     guid: 4ddb1b6ae6e1e3143bda80e65c153dd8
-  - enabled: 1
-    path: Assets/Scenes/SelecaoRobos.unity
-    guid: 430c833111db42b1a00bed2a802ec63b
-  - enabled: 1
-    path: Assets/Scenes/Arena_Robos.unity
-    guid: 10879ac69bbf46e8b132a1c232988335
-  - enabled: 1
-    path: Assets/Scenes/GUI_Arena.unity
-    guid: dda009760c0647d9944db9e69560e1c9
-  - enabled: 1
-    path: Assets/Scenes/Vitoria.unity
-    guid: 50571d4335414b228fa46c7efa191363
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
