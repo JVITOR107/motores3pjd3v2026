@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bedb8d2cbd24e4192330e23bc97c605, type: 3}
+  m_Name: RoboGameConfig
+  m_EditorClassIdentifier: 
+  inputActions: {fileID: -944628639613478452, guid: 1739054b1a22448e8c97353ad2df7708, type: 3}
+  robots:
+  - {fileID: 11400000, guid: 3aa396f3c3d94c40ba2b8e8622ee29ad, type: 2}
+  - {fileID: 11400000, guid: ddfa3d330de2468faf5e99db1ce4a8dc, type: 2}
+  - {fileID: 11400000, guid: e6d1c219a5df4ad5bcbb87f56d6ea614, type: 2}
+  - {fileID: 11400000, guid: ad7bca6fca994edbbd18e71c3e64ca73, type: 2}
+  - {fileID: 11400000, guid: 68b6c748f87747fb98f55f6dc3c1d717, type: 2}
+  roboPrefab: {fileID: 100100000, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+  previewPrefab: {fileID: 100100000, guid: 6a8a456de3704a6fbcc43e141abf7771, type: 3}
+  coinPrefab: {fileID: 100100000, guid: 3c9bd8912a484f149e6c3ad018c3bb5b, type: 3}
+  selectionScene: SelecaoRobos
+  arenaScene: Arena_Robos
+  guiScene: GUI_Arena
+  victoryScene: Vitoria
+  roundsToWin: 2
+  countdownSeconds: 3
+  roundEndSeconds: 2.5
+  fallY: -5
+  baseKnockSpeed: 12
+  launchAngle: 45
+  minProximityFactor: 0.7
+  maxProximityFactor: 1.3
+  speedBonusPerCoin: 0.06
+  pushBonusPerCoin: 0.05
+  maxCoinsCounted: 10
+  coinSpawnInterval: 2.5
+  maxCoinsOnField: 8
+  gravity: -22
+  groundAcceleration: 45
+  airControl: 0.35
+  groundFriction: 14
+  airDrag: 0.15
