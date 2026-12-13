@@ -100,10 +100,20 @@ public class RoboController : MonoBehaviour
         config = gameConfig;
         actions = playerActions;
 
-        RoboInputRouter.EnableMap(actions, RoboInputRouter.GameplayMap);
-        InputActionMap map = actions.FindActionMap(RoboInputRouter.GameplayMap, true);
-        moveAction = map.FindAction("Mover", true);
-        pushAction = map.FindAction("Empurrar", true);
+        if (actions != null)
+        {
+            try
+            {
+                RoboInputRouter.EnableMap(actions, RoboInputRouter.GameplayMap);
+                InputActionMap map = actions.FindActionMap(RoboInputRouter.GameplayMap, true);
+                moveAction = map.FindAction("Mover", true);
+                pushAction = map.FindAction("Empurrar", true);
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogError("[RoboController] Erro no Action Map do jogador " + (player + 1) + ": " + ex.Message);
+            }
+        }
 
         // O tamanho do robô é a escala do objeto (o CharacterController acompanha).
         transform.localScale = Vector3.one * data.size;
@@ -150,10 +160,64 @@ public class RoboController : MonoBehaviour
         UpdateCooldown();
         HandleMovement();
 
-        if (controlsEnabled && pushAction != null && pushAction.WasPressedThisFrame())
+        if (controlsEnabled && PressedPush())
         {
             TryPush();
         }
+    }
+
+    // ---- Eventos que as animações do Starter Assets chamam (passos/pouso). Vazios de propósito. ----
+    private void OnFootstep(AnimationEvent animationEvent) { }
+    private void OnLand(AnimationEvent animationEvent) { }
+
+    // ---- Controles: Action Map "Jogo" + teclado direto como reserva ----
+
+    private Vector2 ReadMove()
+    {
+        Vector2 value = moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
+        Keyboard kb = Keyboard.current;
+
+        if (kb != null)
+        {
+            Vector2 keys = Vector2.zero;
+
+            if (playerIndex == 0)
+            {
+                if (kb.wKey.isPressed) keys.y += 1f;
+                if (kb.sKey.isPressed) keys.y -= 1f;
+                if (kb.dKey.isPressed) keys.x += 1f;
+                if (kb.aKey.isPressed) keys.x -= 1f;
+            }
+            else
+            {
+                if (kb.upArrowKey.isPressed) keys.y += 1f;
+                if (kb.downArrowKey.isPressed) keys.y -= 1f;
+                if (kb.rightArrowKey.isPressed) keys.x += 1f;
+                if (kb.leftArrowKey.isPressed) keys.x -= 1f;
+            }
+
+            if (keys.sqrMagnitude > value.sqrMagnitude)
+            {
+                value = keys;
+            }
+        }
+
+        return Vector2.ClampMagnitude(value, 1f);
+    }
+
+    private bool PressedPush()
+    {
+        bool action = pushAction != null && pushAction.WasPressedThisFrame();
+        Keyboard kb = Keyboard.current;
+
+        if (kb == null)
+        {
+            return action;
+        }
+
+        return action || (playerIndex == 0
+            ? kb.spaceKey.wasPressedThisFrame
+            : kb.rightCtrlKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame);
     }
 
     private void UpdateCooldown()
@@ -172,7 +236,7 @@ public class RoboController : MonoBehaviour
         float dt = Time.deltaTime;
         bool grounded = characterController.isGrounded;
 
-        Vector2 input = controlsEnabled && moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;
+        Vector2 input = controlsEnabled ? ReadMove() : Vector2.zero;
         Vector3 direction = new Vector3(input.x, 0f, input.y);
 
         if (direction.sqrMagnitude > 1f)

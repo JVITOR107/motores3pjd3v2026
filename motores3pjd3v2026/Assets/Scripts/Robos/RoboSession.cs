@@ -50,6 +50,15 @@ public class RoboSession : MonoBehaviour
         }
     }
 
+    /// <summary>Permite que uma cena entregue a configuração diretamente (sem depender de Resources).</summary>
+    public void SetConfig(RoboGameConfig value)
+    {
+        if (value != null)
+        {
+            config = value;
+        }
+    }
+
     private void Awake()
     {
         if (instance != null && instance != this)

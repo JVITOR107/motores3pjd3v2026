@@ -24,13 +24,20 @@ public class RoboSelectionManager : MonoBehaviour
         public Image swatch;
     }
 
+    [Header("Configuração (se vazio, carrega de Resources/RoboGameConfig)")]
+    [SerializeField] private RoboGameConfig config;
+
+    [Header("UI")]
     [SerializeField] private PanelRefs[] panels = new PanelRefs[RoboSession.PlayerCount];
     [SerializeField] private TMP_Text bannerText;
+
+    [Header("Robôs de exibição (já colocados na cena; se vazio, são criados)")]
+    [SerializeField] private GameObject[] previewObjects = new GameObject[RoboSession.PlayerCount];
     [SerializeField] private Vector3[] previewPositions = { new Vector3(-3f, 0.65f, 0f), new Vector3(3f, 0.65f, 0f) };
     [SerializeField] private float previewSpinSpeed = 35f;
 
-    private RoboGameConfig config;
     private RoboSession session;
+    private bool ready;
 
     private readonly InputActionAsset[] inputs = new InputActionAsset[RoboSession.PlayerCount];
     private readonly InputAction[] navigate = new InputAction[RoboSession.PlayerCount];
@@ -44,28 +51,54 @@ public class RoboSelectionManager : MonoBehaviour
 
     private void Start()
     {
+        Debug.Log("[RoboSelectionManager] Iniciando tela de seleção.");
+
+        try
+        {
+            Setup();
+            ready = true;
+        }
+        catch (System.Exception ex)
+        {
+            ShowError(ex.Message);
+            Debug.LogException(ex);
+        }
+    }
+
+    private void Setup()
+    {
         session = RoboSession.Instance;
+        session.SetConfig(config);
         config = session.Config;
 
-        if (config == null || config.robots == null || config.robots.Length == 0)
+        if (config == null)
         {
-            Debug.LogError("[RoboSelectionManager] Nenhum RoboData configurado em RoboGameConfig (Assets/Resources).");
-            enabled = false;
-            return;
+            throw new System.Exception("RoboGameConfig não encontrado (Assets/Resources/RoboGameConfig.asset).");
+        }
+
+        if (config.robots == null || config.robots.Length == 0 || config.robots[0] == null)
+        {
+            throw new System.Exception("Nenhum RoboData na lista 'robots' do RoboGameConfig.");
         }
 
         session.ResetMatch();
 
-        // 1) Primeiro cria os robôs de exibição (assim eles aparecem mesmo se algo der errado no input).
+        // 1) Robôs de exibição primeiro (aparecem mesmo que o input falhe).
         for (int i = 0; i < RoboSession.PlayerCount; i++)
         {
             session.selectedRobot[i] = Mathf.Clamp(session.selectedRobot[i], 0, config.robots.Length - 1);
-            previews[i] = CreatePreview(i);
+            previews[i] = GetOrCreatePreview(i);
         }
 
-        // 2) Depois liga os controles (Action Map "Selecao").
+        // 2) Controles pelo Action Map "Selecao".
         for (int i = 0; i < RoboSession.PlayerCount; i++)
         {
+            if (config.inputActions == null)
+            {
+                Debug.LogWarning("[RoboSelectionManager] inputActions vazio no RoboGameConfig; usando só o teclado.");
+                break;
+            }
+
             try
             {
                 inputs[i] = RoboInputRouter.CreateForPlayer(config.inputActions, i);
@@ -90,34 +123,40 @@ public class RoboSelectionManager : MonoBehaviour
         RefreshAll();
     }
 
-    private GameObject CreatePreview(int player)
+    private GameObject GetOrCreatePreview(int player)
     {
-        GameObject preview = null;
+        GameObject preview = previewObjects != null && player < previewObjects.Length ? previewObjects[player] : null;
 
-        if (config.previewPrefab != null)
+        if (preview == null && config.previewPrefab != null)
         {
             preview = Instantiate(config.previewPrefab, previewPositions[player], Quaternion.Euler(0f, 180f, 0f));
         }
 
-        // Plano B: se o prefab não tiver nada visível, usa uma cápsula (para nunca ficar vazio).
+        // Plano B: se não houver modelo visível, usa uma cápsula.
         if (preview == null || preview.GetComponentsInChildren<Renderer>().Length == 0)
         {
-            Debug.LogWarning("[RoboSelectionManager] RoboPreview sem modelo visível; usando uma cápsula no lugar.");
-
-            if (preview != null)
-            {
-                Destroy(preview);
-            }
+            Debug.LogWarning("[RoboSelectionManager] Robô de exibição sem modelo visível; usando uma cápsula.");
 
             preview = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             preview.transform.SetPositionAndRotation(previewPositions[player] + Vector3.up, Quaternion.identity);
         }
 
-        preview.name = "Preview_Jogador" + (player + 1);
+        preview.SetActive(true);
         RoboVisuals.SetIdlePose(preview);
-        Debug.Log("[RoboSelectionManager] Robô de exibição do jogador " + (player + 1) + " criado em " + preview.transform.position);
 
         return preview;
+    }
+
+    private void ShowError(string message)
+    {
+        Debug.LogError("[RoboSelectionManager] " + message);
+
+        if (bannerText != null)
+        {
+            bannerText.fontSize = 34;
+            bannerText.color = new Color(1f, 0.35f, 0.35f);
+            bannerText.text = "ERRO: " + message;
+        }
     }
 
     private void OnDestroy()
@@ -134,7 +173,7 @@ public class RoboSelectionManager : MonoBehaviour
 
     private void Update()
     {
-        if (starting)
+        if (!ready || starting)
         {
             return;
         }
@@ -146,12 +185,7 @@ public class RoboSelectionManager : MonoBehaviour
                 previews[i].transform.Rotate(0f, previewSpinSpeed * Time.deltaTime, 0f, Space.World);
             }
 
-            if (navigate[i] == null)
-            {
-                continue;
-            }
-
-            float x = navigate[i].ReadValue<Vector2>().x;
+            float x = ReadHorizontal(i);
             int direction = x > 0.6f ? 1 : (x < -0.6f ? -1 : 0);
 
             if (!confirmed[i] && direction != 0 && direction != lastDirection[i])
@@ -159,21 +193,14 @@ public class RoboSelectionManager : MonoBehaviour
                 ChangeRobot(i, direction);
             }
 
-            if (Mathf.Abs(x) < 0.3f)
-            {
-                lastDirection[i] = 0;
-            }
-            else if (direction != 0)
-            {
-                lastDirection[i] = direction;
-            }
+            lastDirection[i] = Mathf.Abs(x) < 0.3f ? 0 : (direction != 0 ? direction : lastDirection[i]);
 
-            if (confirm[i].WasPressedThisFrame() && !confirmed[i])
+            if (PressedConfirm(i) && !confirmed[i])
             {
                 confirmed[i] = true;
                 RefreshAll();
             }
-            else if (cancel[i].WasPressedThisFrame() && confirmed[i])
+            else if (PressedCancel(i) && confirmed[i])
             {
                 confirmed[i] = false;
                 RefreshAll();
@@ -184,6 +211,58 @@ public class RoboSelectionManager : MonoBehaviour
         {
             StartCoroutine(StartMatch());
         }
+    }
+
+    // ---- Leitura dos controles: Action Map "Selecao" + teclado direto como reserva ----
+
+    private float ReadHorizontal(int player)
+    {
+        float x = navigate[player] != null ? navigate[player].ReadValue<Vector2>().x : 0f;
+        Keyboard kb = Keyboard.current;
+
+        if (kb != null)
+        {
+            if (player == 0)
+            {
+                if (kb.dKey.isPressed) x = 1f;
+                if (kb.aKey.isPressed) x = -1f;
+            }
+            else
+            {
+                if (kb.rightArrowKey.isPressed) x = 1f;
+                if (kb.leftArrowKey.isPressed) x = -1f;
+            }
+        }
+
+        return x;
+    }
+
+    private bool PressedConfirm(int player)
+    {
+        bool action = confirm[player] != null && confirm[player].WasPressedThisFrame();
+        Keyboard kb = Keyboard.current;
+
+        if (kb == null)
+        {
+            return action;
+        }
+
+        return action || (player == 0
+            ? kb.spaceKey.wasPressedThisFrame
+            : kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame);
+    }
+
+    private bool PressedCancel(int player)
+    {
+        bool action = cancel[player] != null && cancel[player].WasPressedThisFrame();
+        Keyboard kb = Keyboard.current;
+
+        if (kb == null)
+        {
+            return action;
+        }
+
+        return action || (player == 0 ? kb.qKey.wasPressedThisFrame : kb.backspaceKey.wasPressedThisFrame);
     }
 
     private void ChangeRobot(int player, int direction)
@@ -209,27 +288,51 @@ public class RoboSelectionManager : MonoBehaviour
     private void RefreshPanel(int player)
     {
         RoboData data = session.GetRobotOf(player);
+
+        if (data == null)
+        {
+            return;
+        }
+
         bool secondary = session.useSecondaryColor[player];
         Color color = data.GetColor(secondary);
-        PanelRefs panel = panels[player];
-
-        panel.nameText.text = "<  " + data.displayName + "  >";
-        panel.descriptionText.text = data.description;
-        panel.statsText.text =
-            "Tamanho: " + data.size.ToString("0.00") + "\n" +
-            "Velocidade: " + data.moveSpeed.ToString("0.0") + "\n" +
-            "Força do empurrão: " + data.pushForce.ToString("0.00") + "\n" +
-            "Resistência: " + data.resistance.ToString("0.00") + "\n" +
-            "Recarga: " + data.cooldown.ToString("0.0") + " s\n" +
-            "Alcance: " + data.pushRange.ToString("0.0") + " m";
-        panel.colorText.text = "Cor " + (secondary ? "secundária" : "primária") + ": " + data.GetColorName(secondary);
-        panel.swatch.color = color;
-        panel.statusText.text = confirmed[player] ? "PRONTO!" : "Escolhendo...";
 
         if (previews[player] != null)
         {
             previews[player].transform.localScale = Vector3.one * data.size;
             RoboVisuals.Tint(previews[player], color);
+        }
+
+        if (panels == null || player >= panels.Length || panels[player] == null)
+        {
+            return;
+        }
+
+        PanelRefs panel = panels[player];
+
+        SetText(panel.nameText, "<  " + data.displayName + "  >");
+        SetText(panel.descriptionText, data.description);
+        SetText(panel.statsText,
+            "Tamanho: " + data.size.ToString("0.00") + "\n" +
+            "Velocidade: " + data.moveSpeed.ToString("0.0") + "\n" +
+            "Força do empurrão: " + data.pushForce.ToString("0.00") + "\n" +
+            "Resistência: " + data.resistance.ToString("0.00") + "\n" +
+            "Recarga: " + data.cooldown.ToString("0.0") + " s\n" +
+            "Alcance: " + data.pushRange.ToString("0.0") + " m");
+        SetText(panel.colorText, "Cor " + (secondary ? "secundária" : "primária") + ": " + data.GetColorName(secondary));
+        SetText(panel.statusText, confirmed[player] ? "PRONTO!" : "Escolhendo...");
+
+        if (panel.swatch != null)
+        {
+            panel.swatch.color = color;
+        }
+    }
+
+    private static void SetText(TMP_Text text, string value)
+    {
+        if (text != null)
+        {
+            text.text = value;
         }
     }
 
@@ -237,10 +340,7 @@ public class RoboSelectionManager : MonoBehaviour
     {
         starting = true;
 
-        if (bannerText != null)
-        {
-            bannerText.text = "Começando a partida...";
-        }
+        SetText(bannerText, "Começando a partida...");
 
         yield return new WaitForSeconds(1f);
 

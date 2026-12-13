@@ -577,7 +577,163 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &8000019
+--- !u!1001 &8000019
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5633379113638269974, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_Name
+      value: Robo_Jogador1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+--- !u!1 &8000021 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5633379113638269974, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+  m_PrefabInstance: {fileID: 8000019}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8000020 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+  m_PrefabInstance: {fileID: 8000019}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8000022 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6100000000000000001, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+  m_PrefabInstance: {fileID: 8000019}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8000021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea71fe1bceda45d1802e7d3d85683c6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1001 &8000023
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5633379113638269974, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+      propertyPath: m_Name
+      value: Robo_Jogador2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+--- !u!1 &8000025 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5633379113638269974, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+  m_PrefabInstance: {fileID: 8000023}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8000024 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8303322781246357501, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+  m_PrefabInstance: {fileID: 8000023}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8000026 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6100000000000000001, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+  m_PrefabInstance: {fileID: 8000023}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8000025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea71fe1bceda45d1802e7d3d85683c6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &8000027
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -585,8 +741,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8000020}
-  - component: {fileID: 8000021}
+  - component: {fileID: 8000028}
+  - component: {fileID: 8000029}
   m_Layer: 0
   m_Name: CoinSpawner
   m_TagString: Untagged
@@ -594,13 +750,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8000020
+--- !u!4 &8000028
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8000019}
+  m_GameObject: {fileID: 8000027}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -609,22 +765,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8000021
+--- !u!114 &8000029
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8000019}
+  m_GameObject: {fileID: 8000027}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 36b72fc4eacb4ec4b26da59ed41f91da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  coinPrefab: {fileID: 5100000000000000001, guid: 3c9bd8912a484f149e6c3ad018c3bb5b, type: 3}
   areaHalfSize: {x: 8, y: 8}
   spawnHeight: 0.9
   minDistanceFromRobots: 1.5
---- !u!1 &8000022
+  minDistanceBetweenCoins: 1.5
+  initialCoins: 3
+  intervalJitter: 1
+  pickupRadius: 1.1
+--- !u!1 &8000030
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -632,8 +793,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8000023}
-  - component: {fileID: 8000024}
+  - component: {fileID: 8000031}
+  - component: {fileID: 8000032}
   m_Layer: 0
   m_Name: MatchManager
   m_TagString: Untagged
@@ -641,13 +802,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8000023
+--- !u!4 &8000031
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8000022}
+  m_GameObject: {fileID: 8000030}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -656,13 +817,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8000024
+--- !u!114 &8000032
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8000022}
+  m_GameObject: {fileID: 8000030}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e7bcbfecb1eb4d47ae34082a10d5da70, type: 3}
@@ -674,7 +835,11 @@ MonoBehaviour:
   spawnYaw:
   - 90
   - -90
-  coinSpawner: {fileID: 8000021}
+  coinSpawner: {fileID: 8000029}
+  gameConfig: {fileID: 11400000, guid: 2e20963a5cdc48f2b333bbc2e5068ed9, type: 2}
+  sceneRobots:
+  - {fileID: 8000022}
+  - {fileID: 8000026}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -683,5 +848,7 @@ SceneRoots:
   - {fileID: 8000008}
   - {fileID: 8000011}
   - {fileID: 8000016}
-  - {fileID: 8000020}
+  - {fileID: 8000019}
   - {fileID: 8000023}
+  - {fileID: 8000028}
+  - {fileID: 8000031}

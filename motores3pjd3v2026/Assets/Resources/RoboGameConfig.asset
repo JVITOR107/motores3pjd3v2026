@@ -19,9 +19,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e6d1c219a5df4ad5bcbb87f56d6ea614, type: 2}
   - {fileID: 11400000, guid: ad7bca6fca994edbbd18e71c3e64ca73, type: 2}
   - {fileID: 11400000, guid: 68b6c748f87747fb98f55f6dc3c1d717, type: 2}
-  roboPrefab: {fileID: 100100000, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
-  previewPrefab: {fileID: 100100000, guid: 6a8a456de3704a6fbcc43e141abf7771, type: 3}
-  coinPrefab: {fileID: 100100000, guid: 3c9bd8912a484f149e6c3ad018c3bb5b, type: 3}
+  roboPrefab: {fileID: 5633379113638269974, guid: 3c4b5774ae404d95913800cc0f14d4a5, type: 3}
+  previewPrefab: {fileID: 5633379113638269974, guid: 6a8a456de3704a6fbcc43e141abf7771, type: 3}
+  coinPrefab: {fileID: 5100000000000000001, guid: 3c9bd8912a484f149e6c3ad018c3bb5b, type: 3}
   selectionScene: SelecaoRobos
   arenaScene: Arena_Robos
   guiScene: GUI_Arena

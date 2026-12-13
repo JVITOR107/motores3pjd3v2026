@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29f66c5c7adb46bf8c5c6de8168f644c, type: 3}
   m_Name: Robo_Faisca
   m_EditorClassIdentifier: 
-  displayName: "Fa\u00EDsca"
-  description: "\u00C1gil: recarrega muito r\u00E1pido, mas empurra pouco."
-  primaryColor: {r: 1.0, g: 0.4, b: 0.7, a: 1}
+  displayName: "Fa\xEDsca"
+  description: "\xC1gil: recarrega muito r\xE1pido, mas empurra pouco."
+  primaryColor: {r: 1, g: 0.4, b: 0.7, a: 1}
   secondaryColor: {r: 0.6, g: 0.95, b: 0.2, a: 1}
-  primaryColorName: "Rosa"
-  secondaryColorName: "Lima"
+  primaryColorName: Rosa
+  secondaryColorName: Lima
   size: 0.9
   moveSpeed: 5.4
   pushForce: 0.85
   resistance: 0.9
-  cooldown: 2.0
+  cooldown: 1
   pushRange: 2.8

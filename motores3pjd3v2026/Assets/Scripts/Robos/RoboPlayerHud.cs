@@ -12,6 +12,8 @@ public class RoboPlayerHud : MonoBehaviour
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text coinsText;
     [SerializeField] private TMP_Text winsText;
+    [Tooltip("Mostra quanto as moedas aumentaram a velocidade e a força.")]
+    [SerializeField] private TMP_Text bonusText;
     [Tooltip("Retângulo que enche da esquerda para a direita (ancora máxima X = preenchimento).")]
     [SerializeField] private RectTransform cooldownFill;
     [SerializeField] private Image cooldownFillImage;
@@ -45,9 +47,21 @@ public class RoboPlayerHud : MonoBehaviour
 
     private void HandleCoins(int player, int coins)
     {
-        if (player == playerIndex)
+        if (player != playerIndex)
         {
-            coinsText.text = "Moedas: " + coins;
+            return;
+        }
+
+        coinsText.text = "Moedas: " + coins;
+
+        if (bonusText != null)
+        {
+            RoboGameConfig config = RoboSession.Instance.Config;
+            int counted = config != null ? Mathf.Min(coins, config.maxCoinsCounted) : coins;
+            float speed = counted * (config != null ? config.speedBonusPerCoin : 0.06f) * 100f;
+            float push = counted * (config != null ? config.pushBonusPerCoin : 0.05f) * 100f;
+
+            bonusText.text = "Velocidade +" + speed.ToString("0") + "%   Força +" + push.ToString("0") + "%";
         }
     }
 

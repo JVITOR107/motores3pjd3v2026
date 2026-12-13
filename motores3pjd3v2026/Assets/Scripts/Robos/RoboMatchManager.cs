@@ -18,6 +18,12 @@ public class RoboMatchManager : MonoBehaviour
 
     [SerializeField] private RoboCoinSpawner coinSpawner;
 
+    [Header("Configuração (se vazio, usa a da sessão / Resources)")]
+    [SerializeField] private RoboGameConfig gameConfig;
+
+    [Header("Robôs já colocados na cena (se vazio, são criados a partir do prefab)")]
+    [SerializeField] private RoboController[] sceneRobots = new RoboController[RoboSession.PlayerCount];
+
     private RoboGameConfig config;
     private RoboSession session;
     private readonly RoboController[] robots = new RoboController[RoboSession.PlayerCount];
@@ -32,6 +38,7 @@ public class RoboMatchManager : MonoBehaviour
 
         Instance = this;
         session = RoboSession.Instance;
+        session.SetConfig(gameConfig);
         config = session.Config;
     }
 
@@ -45,15 +52,25 @@ public class RoboMatchManager : MonoBehaviour
 
     private IEnumerator Start()
     {
-        if (config == null || config.roboPrefab == null)
+        Debug.Log("[RoboMatchManager] Iniciando a arena.");
+
+        string error = null;
+
+        try
         {
-            Debug.LogError("[RoboMatchManager] Configuração do jogo ausente.");
-            yield break;
+            if (config == null)
+            {
+                throw new System.Exception("RoboGameConfig não encontrado.");
+            }
+
+            session.ResetMatch();
+            SpawnRobots();
         }
-
-        session.ResetMatch();
-
-        SpawnRobots();
+        catch (System.Exception ex)
+        {
+            error = ex.Message;
+            Debug.LogException(ex);
+        }
 
         // Espera a cena GUI_Arena (carregada de forma aditiva pelo GameManager) ficar pronta.
         float waited = 0f;
@@ -65,6 +82,12 @@ public class RoboMatchManager : MonoBehaviour
         }
 
         yield return null;
+
+        if (error != null)
+        {
+            RoboObserverManager.NotifyBanner("ERRO: " + error);
+            yield break;
+        }
 
         for (int i = 0; i < RoboSession.PlayerCount; i++)
         {
@@ -78,13 +101,43 @@ public class RoboMatchManager : MonoBehaviour
     {
         for (int i = 0; i < RoboSession.PlayerCount; i++)
         {
-            GameObject go = Instantiate(config.roboPrefab, spawnPositions[i], Quaternion.Euler(0f, spawnYaw[i], 0f));
-            go.name = "Robo_Jogador" + (i + 1);
+            RoboController robot = sceneRobots != null && i < sceneRobots.Length ? sceneRobots[i] : null;
 
-            RoboController robot = go.GetComponent<RoboController>();
-            InputActionAsset actions = RoboInputRouter.CreateForPlayer(config.inputActions, i);
+            if (robot == null)
+            {
+                if (config.roboPrefab == null)
+                {
+                    throw new System.Exception("Prefab do robô não definido no RoboGameConfig.");
+                }
 
-            robot.Setup(i, session.GetRobotOf(i), session.useSecondaryColor[i], config, actions);
+                robot = Instantiate(config.roboPrefab, spawnPositions[i], Quaternion.Euler(0f, spawnYaw[i], 0f)).GetComponent<RoboController>();
+            }
+
+            robot.gameObject.name = "Robo_Jogador" + (i + 1);
+            robot.gameObject.SetActive(true);
+
+            RoboData data = session.GetRobotOf(i);
+
+            if (data == null)
+            {
+                data = robot.data; // usa o RoboData que já está no prefab
+            }
+
+            InputActionAsset actions = null;
+
+            if (config.inputActions != null)
+            {
+                try
+                {
+                    actions = RoboInputRouter.CreateForPlayer(config.inputActions, i);
+                }
+                catch (System.Exception ex)
+                {
+                    Debug.LogError("[RoboMatchManager] Erro no input do jogador " + (i + 1) + ": " + ex.Message);
+                }
+            }
+
+            robot.Setup(i, data, session.useSecondaryColor[i], config, actions);
             robot.SetControlsEnabled(false);
             robots[i] = robot;
         }
@@ -122,7 +175,14 @@ public class RoboMatchManager : MonoBehaviour
                 robots[i].SetControlsEnabled(true);
             }
 
-            coinSpawner.StartSpawning();
+            try
+            {
+                coinSpawner.StartSpawning();
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogException(ex);
+            }
 
             yield return new WaitForSeconds(0.6f);
             RoboObserverManager.NotifyBanner(string.Empty);

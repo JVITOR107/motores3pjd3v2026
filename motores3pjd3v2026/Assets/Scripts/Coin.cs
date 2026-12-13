@@ -28,6 +28,21 @@ public class Coin : MonoBehaviour
         transform.position = position;
     }
 
+    /// <summary>Guerra de Robôs: entrega a moeda ao robô (uma única vez) e some.</summary>
+    public bool TryCollect(RoboController robo)
+    {
+        if (collected || robo == null)
+        {
+            return false;
+        }
+
+        collected = true;
+        robo.CollectCoin();
+        Destroy(gameObject);
+
+        return true;
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (collected || !other.CompareTag("Player"))
@@ -40,10 +55,7 @@ public class Coin : MonoBehaviour
 
         if (robo != null)
         {
-            collected = true;
-            robo.CollectCoin();
-
-            Destroy(gameObject);
+            TryCollect(robo);
             return;
         }
 
