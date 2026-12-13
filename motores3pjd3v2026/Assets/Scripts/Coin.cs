@@ -35,6 +35,18 @@ public class Coin : MonoBehaviour
             return;
         }
 
+        // Guerra de Robôs: quem pega a moeda é um RoboController.
+        RoboController robo = other.GetComponentInParent<RoboController>();
+
+        if (robo != null)
+        {
+            collected = true;
+            robo.CollectCoin();
+
+            Destroy(gameObject);
+            return;
+        }
+
         PlayerController player = other.GetComponentInParent<PlayerController>();
 
         if (player == null)

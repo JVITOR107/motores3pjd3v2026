@@ -11,7 +11,9 @@ public class GameManager : MonoBehaviour
         Iniciando,
         Splash,
         MenuPrincipal,
-        Gameplay
+        Gameplay,
+        SelecaoRobos,
+        Vitoria
     }
 
     [Header("Estado atual")]
@@ -24,6 +26,12 @@ public class GameManager : MonoBehaviour
 
     private const string GameplaySceneName = "GetStarted_Scene";
     private const string GuiSceneName = "GUI";
+
+    // Guerra de Robôs
+    private const string RobotSelectionSceneName = "SelecaoRobos";
+    private const string RobotArenaSceneName = "Arena_Robos";
+    private const string RobotGuiSceneName = "GUI_Arena";
+    private const string RobotVictorySceneName = "Vitoria";
 
     private void Awake()
     {
@@ -58,24 +66,31 @@ public class GameManager : MonoBehaviour
 
         ChangeStateBySceneName(scene.name);
 
-        // A cena de Gameplay carrega a cena GUI junto, em modo aditivo.
+        // Cada cena de Gameplay carrega a sua cena GUI junto, em modo aditivo.
         // (Ao sair do Gameplay com LoadScene, a GUI é descarregada automaticamente.)
-        if (mode == LoadSceneMode.Single && scene.name == GameplaySceneName)
+        if (mode == LoadSceneMode.Single)
         {
-            LoadGuiScene();
+            if (scene.name == GameplaySceneName)
+            {
+                LoadGuiScene(GuiSceneName);
+            }
+            else if (scene.name == RobotArenaSceneName)
+            {
+                LoadGuiScene(RobotGuiSceneName);
+            }
         }
     }
 
-    private void LoadGuiScene()
+    private void LoadGuiScene(string guiSceneName)
     {
-        if (SceneManager.GetSceneByName(GuiSceneName).isLoaded)
+        if (SceneManager.GetSceneByName(guiSceneName).isLoaded)
         {
             return;
         }
 
-        Debug.Log("[GameManager] Carregando cena aditiva: " + GuiSceneName);
+        Debug.Log("[GameManager] Carregando cena aditiva: " + guiSceneName);
 
-        SceneManager.LoadSceneAsync(GuiSceneName, LoadSceneMode.Additive);
+        SceneManager.LoadSceneAsync(guiSceneName, LoadSceneMode.Additive);
     }
 
     private void ChangeStateBySceneName(string sceneName)
@@ -100,6 +115,19 @@ public class GameManager : MonoBehaviour
             
             case "GUI":
                 ChangeState(GameState.Gameplay);
+                break;
+
+            case RobotSelectionSceneName:
+                ChangeState(GameState.SelecaoRobos);
+                break;
+
+            case RobotArenaSceneName:
+            case RobotGuiSceneName:
+                ChangeState(GameState.Gameplay);
+                break;
+
+            case RobotVictorySceneName:
+                ChangeState(GameState.Vitoria);
                 break;
 
             default:
